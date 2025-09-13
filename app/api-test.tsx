@@ -113,6 +113,35 @@ export default function ApiTestScreen() {
           </TouchableOpacity>
         </View>
 
+        {/* CORS 프록시 설정 섹션 */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>🌐 CORS 프록시 설정</Text>
+          <Text style={styles.infoText}>
+            프록시 상태: {apiClient.isProxyEnabled() ? '✅ 활성화' : '❌ 비활성화'}
+          </Text>
+          <TouchableOpacity
+            style={[
+              styles.button,
+              apiClient.isProxyEnabled() ? styles.dangerButton : styles.successButton,
+            ]}
+            onPress={() => {
+              if (apiClient.isProxyEnabled()) {
+                apiClient.disableProxy();
+              } else {
+                apiClient.enableProxy();
+              }
+              setResponse({ message: `프록시 ${apiClient.isProxyEnabled() ? '활성화' : '비활성화'}됨` });
+            }}
+          >
+            <Text style={styles.buttonText}>
+              {apiClient.isProxyEnabled() ? 'CORS 프록시 비활성화' : 'CORS 프록시 활성화'}
+            </Text>
+          </TouchableOpacity>
+          <Text style={styles.helpText}>
+            * CORS 에러 발생 시 프록시를 활성화하세요
+          </Text>
+        </View>
+
         {/* 소셜 로그인 섹션 */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>🔗 소셜 로그인</Text>
@@ -314,6 +343,9 @@ const styles = StyleSheet.create({
   dangerButton: {
     backgroundColor: '#FF5252',
   },
+  successButton: {
+    backgroundColor: '#4CAF50',
+  },
   buttonText: {
     color: Colors.background,
     fontSize: 14,
@@ -335,6 +367,17 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Colors.text.primary,
     fontFamily: 'monospace',
+  },
+  infoText: {
+    fontSize: 14,
+    color: Colors.text.primary,
+    marginBottom: 12,
+  },
+  helpText: {
+    fontSize: 12,
+    color: Colors.text.secondary,
+    marginTop: 8,
+    fontStyle: 'italic',
   },
   footer: {
     height: 20,
