@@ -8,6 +8,19 @@ import {
 
 class AuthService {
   /**
+   * API 서버 연결 테스트 (Ping)
+   */
+  async ping(): Promise<{ ping: string }> {
+    try {
+      const response = await apiClient.axios.get<{ ping: string }>('/ping');
+      return response.data;
+    } catch (error) {
+      console.error('Failed to ping server:', error);
+      throw error;
+    }
+  }
+
+  /**
    * 로그인 상태 확인 (JWT 토큰 검증)
    */
   async checkLogin(): Promise<LoginCheckSuccessResponse> {

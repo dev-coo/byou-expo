@@ -15,6 +15,24 @@ describe('AuthService', () => {
     mock.restore();
   });
 
+  describe('ping', () => {
+    it('should ping server successfully', async () => {
+      mock.onGet('/ping').reply(200, {
+        ping: 'pong',
+      });
+
+      const result = await authService.ping();
+
+      expect(result.ping).toBe('pong');
+    });
+
+    it('should handle ping errors', async () => {
+      mock.onGet('/ping').reply(500);
+
+      await expect(authService.ping()).rejects.toThrow();
+    });
+  });
+
   describe('checkLogin', () => {
     it('should check login status successfully', async () => {
       const mockResponse = {

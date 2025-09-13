@@ -133,6 +133,12 @@ export default function ApiTestScreen() {
           <Text style={styles.sectionTitle}>👤 인증 API</Text>
           <TouchableOpacity
             style={styles.button}
+            onPress={() => callApi(() => authService.ping(), 'ping')}
+          >
+            <Text style={styles.buttonText}>서버 연결 테스트 (Ping)</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.button}
             onPress={() => callApi(() => authService.checkLogin(), 'auth-check')}
           >
             <Text style={styles.buttonText}>로그인 상태 확인</Text>
