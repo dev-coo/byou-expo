@@ -1,9 +1,18 @@
-import { Tabs } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../src/constants/Colors';
-import { Platform } from 'react-native';
+import { Platform, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
+
+  // 안드로이드는 기본 10, iOS는 bottom inset 사용 (최소 20)
+  const tabBarPaddingBottom = Platform.OS === 'ios'
+    ? Math.max(insets.bottom, 20)
+    : Math.max(insets.bottom, 10);
+
   return (
     <Tabs
       screenOptions={{
@@ -13,9 +22,9 @@ export default function TabLayout() {
           backgroundColor: Colors.tabBar.background,
           borderTopWidth: 1,
           borderTopColor: Colors.border,
-          paddingBottom: Platform.OS === 'ios' ? 20 : 10,
+          paddingBottom: tabBarPaddingBottom,
           paddingTop: 10,
-          height: Platform.OS === 'ios' ? 85 : 65,
+          height: Platform.OS === 'ios' ? 65 + tabBarPaddingBottom : 55 + tabBarPaddingBottom,
         },
         headerStyle: {
           backgroundColor: Colors.primary,
@@ -33,6 +42,16 @@ export default function TabLayout() {
           tabBarLabel: '홈',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home" size={size} color={color} />
+          ),
+          headerRight: () => (
+            __DEV__ ? (
+              <TouchableOpacity
+                onPress={() => router.push('/api-test')}
+                style={{ marginRight: 16 }}
+              >
+                <Ionicons name="settings-outline" size={24} color={Colors.text.white} />
+              </TouchableOpacity>
+            ) : null
           ),
         }}
       />
